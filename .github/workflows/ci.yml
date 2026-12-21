@@ -1,0 +1,32 @@
+name: C2C offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+      - name: Verify the committed snapshot and build the wheel
+        run: |
+          python -m pip install uv
+          uv sync --locked --extra models
+          uv run --locked --extra models python tools/codegen.py --check
+          uv run --locked --extra models python -m pytest -q
+          uv run --locked --extra models ruff check .
+          uv run --locked --extra models ruff format --check .
+          uv run --locked --extra models mypy
+      - name: Check tables and snapshot in the built wheel
+        run: |
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist"
+          python -m zipfile -e "$RUNNER_TEMP"/dist/*.whl "$RUNNER_TEMP/unpacked"
+          package="$RUNNER_TEMP/unpacked/salute_c2c_spec"
+          for source in src/salute_c2c_spec/_generated/*.py src/salute_c2c_spec/catalog.json; do
+            cmp "$source" "$RUNNER_TEMP/unpacked/${source#src/}"
+          done
+          cmp schemas/sber_full_spec.json "$package/sber_full_spec.json"

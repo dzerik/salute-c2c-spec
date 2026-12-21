@@ -112,9 +112,7 @@ CATEGORIES: tuple[str, ...] = (
 
 BASE_URL = "https://developers.sber.ru/docs/ru/smarthome/c2c"
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOTS = (
-    ROOT / "tests/hacs/__snapshots__" if (ROOT / "custom_components/sber_mqtt_bridge").is_dir() else ROOT / "schemas"
-)
+SNAPSHOTS = ROOT / "schemas"
 SCHEMAS_FILE = SNAPSHOTS / "sber_schemas.json"
 FULL_SPEC_FILE = SNAPSHOTS / "sber_full_spec.json"
 

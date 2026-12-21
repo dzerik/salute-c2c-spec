@@ -1,6 +1,6 @@
 [project]
 name = "salute-c2c-spec"
-version = "0.2.0"
+version = "0.2.1"
 description = "Справочник, генерация таблиц и проверка сообщений протокола Салют C2C"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -23,7 +23,7 @@ packages = ["src/salute_c2c_spec"]
 include = ["src", "schemas", "tools", "scripts", "uv.lock", "tests", "pyproject.toml", "README.md"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.12", "mypy>=1.17"]
+dev = ["pyyaml>=6", "pytest>=8", "ruff>=0.12", "mypy>=1.17"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
