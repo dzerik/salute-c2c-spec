@@ -14,6 +14,10 @@ import salute_c2c_spec
 
 assert distribution("salute-c2c-spec").metadata["Name"] == "salute-c2c-spec"
 assert files(salute_c2c_spec).joinpath("py.typed").is_file()
+from salute_c2c_spec import CATEGORIES, FEATURES, validate_publish
+assert len(CATEGORIES) == 29 and len(FEATURES) == 96
+assert validate_publish(entity_id="test", category=None, states=[]) == []
+assert "pydantic" not in sys.modules
 assert "custom_components" not in sys.modules
 assert "homeassistant" not in sys.modules
 """

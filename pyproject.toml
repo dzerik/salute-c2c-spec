@@ -1,10 +1,13 @@
 [project]
 name = "salute-c2c-spec"
-version = "0.1.1"
+version = "0.2.0"
 description = "Справочник, генерация таблиц и проверка сообщений протокола Салют C2C"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
+
+[project.optional-dependencies]
+models = ["pydantic>=2,<3"]
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
@@ -13,18 +16,25 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/salute_c2c_spec"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"schemas/sber_full_spec.json" = "salute_c2c_spec/sber_full_spec.json"
+
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "pyproject.toml", "README.md"]
+include = ["src", "schemas", "tools", "scripts", "uv.lock", "tests", "pyproject.toml", "README.md"]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.12", "mypy>=1.17"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "src"]
 addopts = "--import-mode=importlib"
 
 [tool.ruff]
-line-length = 100
+line-length = 120
+
+[tool.ruff.format]
+exclude = ["src/salute_c2c_spec/_generated/*.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
