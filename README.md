@@ -1,9 +1,25 @@
 # salute-c2c-spec
 
+[![CI](https://github.com/dzerik/salute-c2c-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/dzerik/salute-c2c-spec/actions/workflows/ci.yml) [![Аудит](https://github.com/dzerik/salute-c2c-spec/actions/workflows/security.yml/badge.svg)](https://github.com/dzerik/salute-c2c-spec/actions/workflows/security.yml)
+
 Справочник устройств и валидаторы протокола Салют C2C для Python 3.13+.
-Версия 0.2.1 использует снимок от 20 декабря 2026 года. В нём 29 категорий,
+Версия 0.2.2 использует снимок от 20 декабря 2026 года. В нём 29 категорий,
 96 функций и 227 связей между ними. Сборка, чтение каталога и проверка
 сообщений работают без сети и Home Assistant.
+
+## Установка из исходников
+
+Проект сообщества, неофициальная реализация. Python 3.13 или новее.
+Выполните в пустом каталоге. В Windows активируйте окружение через `.venv\Scripts\Activate.ps1`.
+
+```bash
+git clone https://github.com/dzerik/salute-c2c-spec.git
+cd salute-c2c-spec
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install '.[models]'
+python -c "import salute_c2c_spec"
+```
 
 ## Использование
 
@@ -102,4 +118,8 @@ uv run --locked python tools/diff_spec.py /tmp/sber_before.json schemas/sber_ful
 Команды обновления описаны в README маппера. В интеграциях нет сборщика
 документации или генератора. Для отката восстановите предыдущий комплект.
 
-[Спецификации](openspec/specs/) и [результаты переноса](openspec/changes/archive/2026-12-21-extract-c2c-contract/tasks.md).
+[Спецификации](https://github.com/dzerik/salute-c2c-spec/tree/main/openspec/specs/) и [результаты переноса](https://github.com/dzerik/salute-c2c-spec/blob/main/openspec/changes/archive/2026-12-21-extract-c2c-contract/tasks.md).
+
+## Сообщество и лицензия
+
+[Изменения](https://github.com/dzerik/salute-c2c-spec/blob/main/CHANGELOG.md) · [Помощь](https://github.com/dzerik/salute-c2c-spec/blob/main/SUPPORT.md) · [Участие](https://github.com/dzerik/salute-c2c-spec/blob/main/CONTRIBUTING.md) · [Правила общения](https://github.com/dzerik/salute-c2c-spec/blob/main/CODE_OF_CONDUCT.md) · [Безопасность](https://github.com/dzerik/salute-c2c-spec/blob/main/SECURITY.md) · [MIT](https://github.com/dzerik/salute-c2c-spec/blob/main/LICENSE) · [Правовые сведения](https://github.com/dzerik/salute-c2c-spec/blob/main/LEGAL.md)

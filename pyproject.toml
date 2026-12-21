@@ -1,13 +1,34 @@
 [project]
 name = "salute-c2c-spec"
-version = "0.2.1"
-description = "Справочник, генерация таблиц и проверка сообщений протокола Салют C2C"
+version = "0.2.2"
+description = "Offline Sber Smart Home C2C device catalogue, schema generator and message validation for Python"
 readme = "README.md"
 requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE*", "LEGAL.md"]
+authors = [{ name = "dzerik" }]
+keywords = ["salute", "sber", "smart-home", "c2c", "schema", "validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+    "Operating System :: OS Independent",
+    "Topic :: Home Automation",
+]
 dependencies = []
 
 [project.optional-dependencies]
 models = ["pydantic>=2,<3"]
+
+[project.urls]
+Homepage = "https://github.com/dzerik/salute-c2c-spec"
+Repository = "https://github.com/dzerik/salute-c2c-spec"
+Documentation = "https://github.com/dzerik/salute-c2c-spec#readme"
+Issues = "https://github.com/dzerik/salute-c2c-spec/issues"
+Changelog = "https://github.com/dzerik/salute-c2c-spec/blob/main/CHANGELOG.md"
+Security = "https://github.com/dzerik/salute-c2c-spec/security/policy"
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
@@ -20,10 +41,28 @@ packages = ["src/salute_c2c_spec"]
 "schemas/sber_full_spec.json" = "salute_c2c_spec/sber_full_spec.json"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "schemas", "tools", "scripts", "uv.lock", "tests", "pyproject.toml", "README.md"]
+include = [
+    "src",
+    "schemas",
+    "tools",
+    "scripts",
+    "uv.lock",
+    "tests",
+    "pyproject.toml",
+    "README.md",
+    "LICENSE*",
+    "LEGAL.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "CHANGELOG.md",
+    "docs",
+    ".github/workflows/sber-compliance.yml",
+]
 
 [dependency-groups]
-dev = ["pyyaml>=6", "pytest>=8", "ruff>=0.12", "mypy>=1.17"]
+dev = ["coverage>=7", "pyyaml>=6", "pytest>=8", "ruff>=0.12", "mypy>=1.17"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -42,3 +81,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
 [tool.mypy]
 strict = true
 files = ["src"]
+
+[tool.coverage.run]
+source = ["salute_c2c_spec"]
+branch = true

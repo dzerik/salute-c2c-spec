@@ -80,7 +80,7 @@ jobs:
       - name: Update tables for changed documentation
         if: steps.drift.outputs.drift == 'true'
         run: |
-          python -m pip install uv
+          python -m pip install -r .github/requirements.txt
           uv sync --locked --extra models
           uv run --locked --extra models python tools/codegen.py
           uv run --locked --extra models python tools/codegen.py --check

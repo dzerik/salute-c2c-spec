@@ -1,0 +1,23 @@
+name: Предложение
+description: Предложить изменение API или новый сценарий использования
+title: "[feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Для уязвимостей используйте [закрытый отчёт](https://github.com/dzerik/salute-c2c-spec/security/advisories/new).
+        Не прикладывайте управляемые адреса устройств или данные партнёра. Обновляйте снимки только из проверенной документации и просматривайте изменения таблиц перед слиянием.
+  - type: textarea
+    id: details-0
+    attributes:
+      label: Какую задачу хотите решить
+      description: "Опишите ограничение и приведите пример без реальных данных."
+    validations:
+      required: true
+  - type: textarea
+    id: details-1
+    attributes:
+      label: Предлагаемое поведение
+      description: "Укажите ожидаемый результат и влияние на существующий код."
+    validations:
+      required: true
