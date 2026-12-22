@@ -3,7 +3,7 @@
 [![CI](https://github.com/dzerik/salute-c2c-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/dzerik/salute-c2c-spec/actions/workflows/ci.yml) [![Аудит](https://github.com/dzerik/salute-c2c-spec/actions/workflows/security.yml/badge.svg)](https://github.com/dzerik/salute-c2c-spec/actions/workflows/security.yml)
 
 Справочник устройств и валидаторы протокола Салют C2C для Python 3.13+.
-Версия 0.2.2 использует снимок от 20 декабря 2026 года. В нём 29 категорий,
+Версия 0.2.3 использует снимок от 20 декабря 2026 года. В нём 29 категорий,
 96 функций и 227 связей между ними. Сборка, чтение каталога и проверка
 сообщений работают без сети и Home Assistant.
 
@@ -78,7 +78,8 @@ HCHO и TVOC не подтверждены. Совместимое чтение 
 ```bash
 uv sync --locked --extra models
 uv run --locked --extra models python tools/codegen.py --check
-uv run --locked --extra models pytest -q
+uv run --locked --extra models coverage run -m pytest -q
+uv run --locked --extra models coverage report --show-missing
 uv run --locked --extra models ruff check .
 uv run --locked --extra models ruff format --check .
 uv run --locked --extra models mypy

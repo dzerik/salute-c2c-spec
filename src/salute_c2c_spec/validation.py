@@ -766,12 +766,13 @@ def _allowed_values_issues(
         if not isinstance(spec, dict):
             continue
         declared = spec.get("type")
-        block_name = _ALLOWED_VALUES_BLOCK_BY_TYPE.get(declared or "")
+        type_name = declared if isinstance(declared, str) else ""
+        block_name = _ALLOWED_VALUES_BLOCK_BY_TYPE.get(type_name)
         block = spec.get(block_name) if block_name else None
         carries_limits = any(name in spec for name in _ALLOWED_VALUES_BLOCK_BY_TYPE.values())
 
         # --- a type Sber never lets a model override ----------------------
-        if ALLOWED_VALUES_TYPES and declared not in ALLOWED_VALUES_TYPES:
+        if ALLOWED_VALUES_TYPES and type_name not in ALLOWED_VALUES_TYPES:
             permitted = ", ".join(sorted(ALLOWED_VALUES_TYPES))
             if carries_limits:
                 issues.append(
@@ -824,7 +825,7 @@ def _allowed_values_issues(
             continue
 
         spec_type = FEATURE_TYPES.get(key)
-        if spec_type is not None and declared != spec_type:
+        if spec_type is not None and type_name != spec_type:
             issues.append(
                 _issue(
                     now=now,
@@ -845,7 +846,7 @@ def _allowed_values_issues(
                 entity_id=entity_id,
                 category=category,
                 key=key,
-                declared=declared or "",
+                declared=type_name,
                 block=block,
             )
         )

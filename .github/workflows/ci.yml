@@ -42,7 +42,7 @@ jobs:
       - name: Test with branch coverage
         run: |
           uv run --locked --all-extras coverage run -m pytest -q
-          uv run --locked --all-extras coverage report --fail-under=56
+          uv run --locked --all-extras coverage report --show-missing
       - name: Build sdist and wheel, check PyPI metadata
         run: |
           uv build

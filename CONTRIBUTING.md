@@ -6,6 +6,9 @@
 
 ## Локальная проверка
 
+Минимальное покрытие с учётом ветвлений составляет 99%. Порог в `pyproject.toml`
+проверяется при запуске `coverage report` локально и в CI.
+
 Нужны Git, Python 3.13+ и [uv](https://docs.astral.sh/uv/).
 
 ```bash
@@ -15,7 +18,7 @@ uv run --locked --all-extras ruff format --check .
 uv run --locked --all-extras mypy
 uv run --locked --all-extras python tools/codegen.py --check
 uv run --locked --all-extras coverage run -m pytest -q
-uv run --locked --all-extras coverage report
+uv run --locked --all-extras coverage report --show-missing
 uv build
 uvx twine check --strict dist/*
 ```

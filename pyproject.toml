@@ -1,6 +1,6 @@
 [project]
 name = "salute-c2c-spec"
-version = "0.2.2"
+version = "0.2.3"
 description = "Offline Sber Smart Home C2C device catalogue, schema generator and message validation for Python"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -85,3 +85,7 @@ files = ["src"]
 [tool.coverage.run]
 source = ["salute_c2c_spec"]
 branch = true
+
+[tool.coverage.report]
+precision = 2
+fail_under = 99
