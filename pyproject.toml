@@ -1,0 +1,83 @@
+[project]
+name = "salute-c2c-spec"
+version = "0.2.5"
+description = "Offline Sber Smart Home C2C device catalogue and message validation for Python"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE*", "LEGAL.md"]
+authors = [{ name = "dzerik" }]
+keywords = ["salute", "sber", "smart-home", "c2c", "schema", "validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+    "Operating System :: OS Independent",
+    "Topic :: Home Automation",
+]
+dependencies = []
+
+[project.optional-dependencies]
+models = ["pydantic>=2,<3"]
+
+[project.urls]
+Homepage = "https://github.com/dzerik/salute-c2c-spec"
+Repository = "https://github.com/dzerik/salute-c2c-spec"
+Documentation = "https://github.com/dzerik/salute-c2c-spec#readme"
+Issues = "https://github.com/dzerik/salute-c2c-spec/issues"
+Changelog = "https://github.com/dzerik/salute-c2c-spec/blob/main/CHANGELOG.md"
+Security = "https://github.com/dzerik/salute-c2c-spec/security/policy"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/salute_c2c_spec"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas/sber_full_spec.json" = "salute_c2c_spec/sber_full_spec.json"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/salute_c2c_spec/**/*.py",
+    "/src/salute_c2c_spec/py.typed",
+    "/src/salute_c2c_spec/catalog.json",
+    "/schemas/sber_full_spec.json",
+    "/pyproject.toml",
+    "/README.md",
+    "/LICENSE",
+    "/LICENSE.bridge",
+    "/LEGAL.md",
+]
+
+[dependency-groups]
+dev = ["coverage>=7", "pyyaml>=6", "pytest>=8", "ruff>=0.12", "mypy>=1.17"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+exclude = ["src/salute_c2c_spec/_generated/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.coverage.run]
+source = ["salute_c2c_spec"]
+branch = true
+
+[tool.coverage.report]
+precision = 2
+fail_under = 99
